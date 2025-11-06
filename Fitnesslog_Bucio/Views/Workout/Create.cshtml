@@ -1,0 +1,32 @@
+﻿@model FitnessLog_Bucio.Models.Workout
+
+<h2>Add Workout</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group mb-2">
+        <label asp-for="ExerciseName" class="form-label">Exercise Name</label>
+        <input asp-for="ExerciseName" class="form-control" />
+        <span asp-validation-for="ExerciseName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Repetitions" class="form-label">Repetitions</label>
+        <input asp-for="Repetitions" type="number" class="form-control" />
+        <span asp-validation-for="Repetitions" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Duration" class="form-label">Duration (minutes)</label>
+        <input asp-for="Duration" type="number" step="0.1" class="form-control" />
+        <span asp-validation-for="Duration" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

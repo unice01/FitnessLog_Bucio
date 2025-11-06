@@ -1,0 +1,38 @@
+﻿@model IEnumerable<FitnessLog_Bucio.Models.Workout>
+
+@{
+    ViewData["Title"] = "Fitness Log";
+}
+
+<h2>Fitness Log</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Workout</a>
+</p>
+
+<form asp-action="ExportCsv" method="post" class="d-inline">
+    <button type="submit" class="btn btn-success">Export to CSV</button>
+    @Html.AntiForgeryToken()
+</form>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Exercise</th>
+            <th>Reps</th>
+            <th>Duration (min)</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var w in Model)
+    {
+        <tr>
+            <td>@w.Date.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@w.ExerciseName</td>
+            <td>@w.Repetitions</td>
+            <td>@w.Duration</td>
+        </tr>
+    }
+    </tbody>
+</table>
